@@ -11,7 +11,7 @@
 
 <sup>‡</sup> Project Lead &nbsp;&nbsp; <sup>†</sup> Corresponding authors
 
-[![Project Page](https://img.shields.io/badge/Project-Page-5f8fbd)]()
+[![Project Page](https://img.shields.io/badge/Project-Page-5f8fbd)](https://aigc3d.github.io/PointSplatV2)
 ![arXiv coming soon](https://img.shields.io/badge/arXiv-comming%20soon-c68b5b)
 [![PointSplat](https://img.shields.io/badge/PointSplat-5f8fbd)](https://zju3dv.github.io/pointsplat/)
 

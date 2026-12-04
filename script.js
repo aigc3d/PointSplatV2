@@ -390,3 +390,18 @@ if (pipeline && pipelineStatus && pipelinePause && pipelineReplay) {
   if (reducedMotion.matches) stage = stages.length - 1;
   renderStage();
 }
+
+// Jump to the selected chapter in the project video.
+{
+  const video = document.querySelector(".abstract-video");
+  const chapters = document.querySelectorAll(".video-chapters button");
+  chapters.forEach((button) => button.addEventListener("click", () => {
+    video.currentTime = Number(button.dataset.videoTime);
+    video.play().catch(() => {});
+  }));
+  video?.addEventListener("timeupdate", () => {
+    const t = video.currentTime;
+    const active = t >= 47 ? 3 : t >= 42.5 ? 2 : t >= 33 ? 1 : t >= 11 ? 0 : -1;
+    chapters.forEach((button, i) => button.setAttribute("aria-pressed", String(i === active)));
+  });
+}

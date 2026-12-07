@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction.">
+    <title>PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/pointsplatv2-favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/pointsplatv2-favicon-32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/pointsplatv2-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/pointsplatv2-apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-content shell" id="top">
+        <h1><span class="hero-title-brand"><img class="project-icon" src="https://yujie-g.github.io/project_page/assets/pointsplatv2/images/pointsplatv2-query-orbit.png" alt="" aria-hidden="true"><span class="project-name" aria-label="PointSplatV2">PointSplat<span class="name-v2">V2</span></span></span><span class="hero-title-subtitle">Query-Based Feed-Forward <span class="name-four">4D</span> Gaussian Reconstruction</span></h1>
+        <p class="eyebrow">arXiv 2026</p>
+        <p class="authors">
+          <a href="https://guoyujie.cn/" target="_blank" rel="noopener">Yujie Guo<sup>1,2,*</sup></a>,
+          <a href="https://lingtengqiu.github.io/" target="_blank" rel="noopener">Lingteng Qiu<sup>2,*,&Dagger;</sup></a>,
+          <a href="https://github.com/yangyihui0502" target="_blank" rel="noopener">Yihui Yang<sup>1</sup></a>,
+          <a href="https://github.com/krahets" target="_blank" rel="noopener">Yudong Jin<sup>1</sup></a>,
+          <a href="https://prstrive.github.io/" target="_blank" rel="noopener">Rui Peng<sup>1,2,&dagger;</sup></a>,
+          <a href="https://scholar.google.com/citations?user=GHOQKCwAAAAJ&amp;hl=zh-CN&amp;oi=ao" target="_blank" rel="noopener">Zilong Dong<sup>2</sup></a>,
+          <a href="https://xzhou.me/" target="_blank" rel="noopener">Xiaowei Zhou<sup>1,&dagger;</sup></a>
+        </p>
+        <div class="affiliations">
+          <p><sup>1</sup> State Key Laboratory of CAD&amp;CG, Zhejiang University</p>
+          <p><sup>2</sup> Alibaba Token Hub, Alibaba Group</p>
+        </div>
+        <div class="author-notes">
+          <p><sup>*</sup> Equal contribution.</p>
+          <p><sup>&Dagger;</sup> Project Lead.</p>
+          <p><sup>&dagger;</sup> Corresponding authors.</p>
+        </div>
+        <div class="hero-actions" aria-label="Project links">
+          <button class="action action-muted" type="button" disabled title="Coming soon">Paper</button>
+          <a class="action action-external" href="https://github.com/aigc3d/PointSplatV2" target="_blank" rel="noopener">Code <span aria-hidden="true">&nearr;</span></a>
+          <a class="action action-external" href="https://zju3dv.github.io/pointsplat/" target="_blank" rel="noopener" aria-label="PointSplat project page">PointSplat <span aria-hidden="true">&nearr;</span></a>
+          <a class="action action-primary" href="#demo">Watch demo <span aria-hidden="true">&darr;</span></a>
+        </div>
+      </div>
+      <figure class="hero-figure shell">
+        <img src="https://yujie-g.github.io/project_page/assets/pointsplatv2/images/teaser.png" alt="PointSplatV2 dynamic reconstruction comparisons and runtime-quality-compactness trade-off." aria-describedby="teaser-caption">
+        <figcaption id="teaser-caption"><strong>Comparisons with Gaussian reconstruction baselines.</strong> (a) Feed-forward 4D comparison with L4GM. (b) Qualitative comparison with optimization-based methods. (c) Runtime&ndash;quality&ndash;compactness trade-off across baseline families.</figcaption>
+      </figure>
+    </header>
+
+    <main>
+      <section class="intro shell" aria-labelledby="intro-title">
+        <h2 id="intro-title">Abstract</h2>
+        <p class="abstract-lead"><strong>PointSplatV2</strong> is a query-based feed-forward framework for <em>stable, compact 4D dynamic reconstruction</em>.</p>
+        <div class="abstract-grid">
+          <article class="abstract-card is-problem" data-index="01">
+            <span class="abstract-tag">Problem</span>
+            <p>Observation-wise feed-forward prediction treats repeated views and timesteps as separate Gaussians, causing temporal flickering and redundant primitives. Optimization-based alternatives recover consistency only through costly per-scene optimization.</p>
+          </article>
+          <article class="abstract-card is-method" data-index="02">
+            <span class="abstract-tag">Method</span>
+            <p>PointSplatV2 constructs shared key-spatiotemporal queries that aggregate multi-view and temporal observations, then directly decodes a continuous, compact 4D Gaussian representation.</p>
+          </article>
+          <article class="abstract-card is-result" data-index="03">
+            <span class="abstract-tag">Result</span>
+            <p>The shared query support suppresses flickering and redundant primitives, enabling stable, compact, and efficient dynamic reconstruction from multi-view video.</p>
+          </article>
+        </div>
+        <div class="video-window">
+          <div class="video-window-bar" aria-hidden="true">
+            <span class="video-window-dots"><i></i><i></i><i></i></span>
+            <span class="video-window-title">PointSplatV2</span>
+          </div>
+          <video class="abstract-video" controls autoplay muted playsinline preload="metadata" aria-label="PointSplatV2 promotional video">
+            <source src="https://yujie-g.github.io/project_page/pointsplatv2/assets/videos/PointSplatV2-promo-preview.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-chapters" role="group" aria-label="Jump to a video chapter">
+          <button type="button" data-video-time="11">Method</button>
+          <button type="button" data-video-time="33">DNA-Rendering</button>
+          <button type="button" data-video-time="42.5">Neural3DV</button>
+          <button type="button" data-video-time="47">Comparison</button>
+        </div>
+      </section>
+
+      <section class="method-band" id="method" aria-labelledby="method-title">
+        <div class="shell"><h2 id="method-title">Method</h2></div>
+        <figure class="method-figure wide-shell">
+          <div class="method-animation" data-pipeline data-stage="0">
+            <div class="pipeline-topbar">
+              <p class="pipeline-kicker">Pipeline walkthrough</p>
+              <div class="pipeline-controls" aria-label="Pipeline animation controls">
+                <span class="pipeline-status" data-pipeline-status aria-live="polite">01 / Multi-view observations</span>
+                <button class="pipeline-control" type="button" data-pipeline-pause aria-label="Pause pipeline animation" title="Pause animation">&#10074;&#10074;</button>
+                <button class="pipeline-control" type="button" data-pipeline-replay aria-label="Replay pipeline animation" title="Replay animation">&#8635;</button>
+              </div>
+            </div>
+            <div class="pipeline-board" role="img" aria-label="Animated overview of PointSplatV2: synchronized multi-view frames are encoded into a latent field, while background points and the foreground visual hull form voxelized key-spatiotemporal queries that cross-attend to the field before separate background and foreground 4D Gaussian outputs are decoded.">
+              <svg class="pipeline-flow" viewBox="0 0 1200 660" aria-hidden="true" preserveAspectRatio="none">
+                <defs><marker id="pipeline-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path fill="context-stroke" d="M0,0 L0,6 L6,3 z" /></marker></defs>
+                <path class="flow-path" data-flow="2" data-edge="input-encoder" />
+                <path class="flow-path" data-flow="2" data-edge="encoder-latent" />
+                <path class="flow-path" data-flow="3" data-edge="background-voxelize" />
+                <path class="flow-path" data-flow="3" data-edge="foreground-voxelize" />
+                <path class="flow-path flow-branch" data-flow="3" data-edge="background-merge" />
+                <path class="flow-path flow-branch" data-flow="3" data-edge="foreground-merge" />
+                <path class="flow-path" data-flow="3" data-edge="merge-query" />
+                <path class="flow-path" data-flow="4" data-edge="query-cross" />
+                <path class="flow-path" data-flow="4" data-edge="latent-cross" />
+                <path class="flow-path" data-flow="5" data-edge="cross-decoder" />
+                <path class="flow-path flow-trunk" data-flow="6" data-edge="decoder-output-trunk" />
+                <path class="flow-path" data-flow="6" data-edge="decoder-background" />
+                <path class="flow-path" data-flow="6" data-edge="decoder-foreground" />
+              </svg>
+
+              <section class="pipeline-node pipeline-input" data-stage-node="1 2">
+                <div class="node-heading"><span class="node-index">01</span><span>Multi-view video</span></div>
+                <div class="input-grid" aria-hidden="true">
+                  <div class="view-tile"><span>v=1</span><img src="assets/images/method/inputs/frame-01.png" alt=""></div>
+                  <div class="view-tile"><span>v=2</span><img src="assets/images/method/inputs/frame-02.png" alt=""></div>
+                  <div class="view-tile"><span>v=3</span><img src="assets/images/method/inputs/frame-03.png" alt=""></div>
+                  <div class="view-tile"><span>v=V</span><img src="assets/images/method/inputs/frame-04.png" alt=""></div>
+                  <div class="view-tile"><img src="assets/images/method/inputs/frame-05.png" alt=""></div>
+                  <div class="view-tile"><img src="assets/images/method/inputs/frame-06.png" alt=""></div>
+                  <div class="view-tile"><img src="assets/images/method/inputs/frame-07.png" alt=""></div>
+                  <div class="view-tile"><img src="assets/images/method/inputs/frame-08.png" alt=""></div>
+                  <div class="view-tile"><img src="assets/images/method/inputs/frame-09.png" alt=""></div>
+                  <div class="view-tile"><img src="assets/images/method/inputs/frame-10.png" alt=""></div>
+                  <div class="view-tile"><img src="assets/images/method/inputs/frame-11.png" alt=""></div>
+                  <div class="view-tile"><img src="assets/images/method/inputs/frame-12.png" alt=""></div>
+                </div>
+                <div class="time-rail"><span>t=1</span><i></i><span>t=T</span></div>
+              </section>
+
+              <section class="pipeline-node pipeline-supports" data-stage-node="3">
+                <div class="asset-card support-card support-background"><img src="https://yujie-g.github.io/project_page/assets/pointsplatv2/images/method/background-points.png" alt=""><span class="card-caption">Background points</span></div>
+                <div class="asset-card support-card support-foreground"><img src="assets/images/method/foreground-vhull-cropped.png" alt=""><span class="card-caption">Foreground visual hull</span></div>
+              </section>
+
+              <section class="pipeline-node pipeline-samples" data-stage-node="3">
+                <article class="sample-card sample-background"><span class="sample-operation">Voxelize</span><img src="https://yujie-g.github.io/project_page/assets/pointsplatv2/images/method/background-voxel.png" alt=""><b class="sample-time">t=1</b></article>
+                <article class="sample-card sample-foreground"><span class="sample-operation">Ray-Casting<br>&amp; Voxelize</span><img src="assets/images/method/foreground-voxel.png" alt=""><b class="sample-time">t=T/2</b></article>
+              </section>
+
+              <span class="flow-annotation annotation-concat" data-stage-node="3" aria-hidden="true">Concat</span>
+              <span class="flow-annotation annotation-q" data-stage-node="4" aria-hidden="true">Q</span>
+
+              <section class="pipeline-node module module-encoder" data-stage-node="2"><span class="module-eyebrow"><span class="node-index">02</span>Encode</span><strong>Multiiew<br>Encoder</strong></section>
+              <section class="pipeline-node module module-latent" data-stage-node="2 4"><strong>Latent Field</strong><b>KV</b></section>
+              <section class="pipeline-node module module-query" data-stage-node="3 4"><span class="module-eyebrow"><span class="node-index">03</span>Sample</span><strong>Key-Spatiotemporal<br>Query</strong></section>
+              <section class="pipeline-node module module-cross" data-stage-node="4 5"><span class="module-eyebrow"><span class="node-index">04</span>Fuse</span><strong>Cross<br>Attn</strong></section>
+              <section class="pipeline-node module module-decoder" data-stage-node="5 6"><span class="module-eyebrow"><span class="node-index">05</span>Decode</span><strong>4DGS<br>Decoder</strong></section>
+              <section class="pipeline-node pipeline-output" data-stage-node="6">
+                <div class="output-heading"><span class="node-index">06</span>4DGS Output</div>
+                <div class="asset-card output-card output-background-card"><img class="output-background" src="assets/images/method/background-render.png" alt=""><span class="card-caption">Background 4DGS</span></div>
+                <div class="asset-card output-card output-foreground-card"><img class="output-person" src="assets/images/method/foreground-render.png" alt=""><span class="card-caption">Foreground 4DGS</span></div>
+              </section>
+
+              <section class="bast-strip" data-stage-node="7">
+                <div class="bast-label"><span class="node-index">07</span><strong>BAST Strategy</strong><small>Boundary-aware sequential training</small></div>
+                <div class="chunk-track" aria-hidden="true"><span>Chunk k</span><i class="overlap">Overlap<br>loss</i><span>Chunk k+1</span><i class="overlap">Overlap<br>loss</i><span>Chunk k+2</span></div>
+              </section>
+            </div>
+          </div>
+          <figcaption><strong>Overview of PointSplatV2.</strong> Given a synchronized multi-view video chunk, we first encode all input frames into a latent field. We then construct key-spatiotemporal queries that are sparse yet complete, using ray-casted and voxelized foreground visual hull and voxelized background points. Each query then aggregates features from the latent field using a cross-attention mechanism. Finally, a 4D Gaussian decoder directly predicts 4DGS primitives using seperate heads. BAST supervises overlapping renderings from consecutive chunks to stabilize long-sequence prediction.</figcaption>
+        </figure>
+      </section>
+
+      <!-- 4D Gaussian Viewer is disabled until a usable 4DGS source is available.
+      <section class="viewer-band" id="viewer" aria-labelledby="viewer-title">
+        <div class="shell viewer-shell">
+          <div class="viewer-heading">
+            <div>
+              <p class="section-kicker">Interactive 4DGS</p>
+              <h2 id="viewer-title">4D Gaussian Viewer</h2>
+            </div>
+            <a class="viewer-source" href="https://viewer.4dv.ai/" target="_blank" rel="noopener">Open viewer <span aria-hidden="true">&#8599;</span></a>
+          </div>
+          <div class="viewer-frame">
+            <iframe
+              src="about:blank"
+              data-viewer-assets="assets/viewer/pointsplatv2-demo.ply"
+              title="4DV.ai 4D Gaussian Splatting viewer"
+              allow="fullscreen; xr-spatial-tracking"
+              allowfullscreen
+              loading="eager"
+              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="viewer-footer">
+            <p>Powered by 4DV.ai viewer.</p>
+            <a href="assets/viewer/pointsplatv2-demo.ply" download>Download point cloud <span aria-hidden="true">&#8595;</span></a>
+          </div>
+        </div>
+      </section>
+      -->
+
+      <section class="demo-band" id="demo" aria-labelledby="demo-title">
+        <div class="shell">
+          <h2 id="demo-title" class="demo-heading">Video Results</h2>
+          <div class="comparison-group" data-comparison-group>
+            <div class="comparison-heading video-group-heading">
+              <h3>DNA-Rendering Full Image Qualitative Results</h3>
+              <button class="comparison-control" type="button" data-comparison-control aria-label="Play all full image qualitative videos">Play all</button>
+            </div>
+            <p class="video-setting">Setting: 8 input views at 512 &times; 512 resolution; videos show novel-view rendering results.</p>
+            <div class="comparison-grid qualitative-grid">
+            <figure class="ours-video">
+              <figcaption>Ours</figcaption>
+              <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/qual-0438-ours.mp4" type="video/mp4"></video>
+            </figure>
+            <figure class="ours-video">
+              <figcaption>Ours</figcaption>
+              <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/qual-0657-ours.mp4" type="video/mp4"></video>
+            </figure>
+            <figure class="ours-video">
+              <figcaption>Ours</figcaption>
+              <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/qual-0647-ours.mp4" type="video/mp4"></video>
+            </figure>
+            <figure>
+              <figcaption>Ground truth</figcaption>
+              <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/qual-0438-gt.mp4" type="video/mp4"></video>
+            </figure>
+            <figure>
+              <figcaption>Ground truth</figcaption>
+              <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/qual-0657-gt.mp4" type="video/mp4"></video>
+            </figure>
+            <figure>
+              <figcaption>Ground truth</figcaption>
+              <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/qual-0647-gt.mp4" type="video/mp4"></video>
+            </figure>
+            </div>
+          </div>
+          <div class="comparison-group" data-comparison-group>
+            <div class="comparison-heading video-group-heading">
+              <h3>DNA-Rendering Dynamic Region Qualitative Results</h3>
+              <button class="comparison-control" type="button" data-comparison-control aria-label="Play all DNA-Rendering dynamic region videos">Play all</button>
+            </div>
+            <p class="video-setting">Setting: 8 input views at 512 &times; 512 resolution; videos show novel-view rendering results.</p>
+            <div class="comparison-grid qualitative-grid">
+              <figure class="ours-video">
+                <figcaption>Ours / 0022_10</figcaption>
+                <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/dynamic-region-0022-10-ours.mp4" type="video/mp4"></video>
+              </figure>
+              <figure class="ours-video">
+                <figcaption>Ours / 0166_04</figcaption>
+                <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/dynamic-region-0166-04-ours.mp4" type="video/mp4"></video>
+              </figure>
+              <figure class="ours-video">
+                <figcaption>Ours / 0173_02</figcaption>
+                <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/dynamic-region-0173-02-ours.mp4" type="video/mp4"></video>
+              </figure>
+              <figure class="ours-video">
+                <figcaption>Ours / 0219_07</figcaption>
+                <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/dynamic-region-0219-07-ours.mp4" type="video/mp4"></video>
+              </figure>
+              <figure class="ours-video">
+                <figcaption>Ours / 0235_11</figcaption>
+                <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/dynamic-region-0235-11-ours.mp4" type="video/mp4"></video>
+              </figure>
+              <figure class="ours-video">
+                <figcaption>Ours / 0326_07</figcaption>
+                <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/dynamic-region-0326-07-ours.mp4" type="video/mp4"></video>
+              </figure>
+              <figure class="ours-video">
+                <figcaption>Ours / 0345_08</figcaption>
+                <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/dynamic-region-0345-08-ours.mp4" type="video/mp4"></video>
+              </figure>
+              <figure class="ours-video">
+                <figcaption>Ours / 0718_06</figcaption>
+                <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/dynamic-region-0718-06-ours.mp4" type="video/mp4"></video>
+              </figure>
+              <figure class="ours-video">
+                <figcaption>Ours / 0811_06</figcaption>
+                <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/dynamic-region-0811-06-ours.mp4" type="video/mp4"></video>
+              </figure>
+            </div>
+          </div>
+          <div class="comparison-group" data-comparison-group>
+            <div class="comparison-heading video-group-heading">
+              <h3>Neural3DV Qualitative Results</h3>
+              <button class="comparison-control" type="button" data-comparison-control aria-label="Play all Neural3DV qualitative videos">Play all</button>
+            </div>
+            <p class="video-setting">Setting: 8 input views at 512 &times; 512 resolution; videos show novel-view rendering results.</p>
+            <div class="n3dv-paired-grid">
+              <div class="n3dv-scene-pair">
+                <figure>
+                  <figcaption>Ours</figcaption>
+                  <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/n3dv-selected/coffee_martini/coffee_martini_cam000001.mp4" type="video/mp4"></video>
+                </figure>
+                <figure>
+                  <figcaption>Ground truth</figcaption>
+                  <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/n3dv-selected/coffee_martini/coffee_martini_cam000001_gt.mp4" type="video/mp4"></video>
+                </figure>
+              </div>
+              <div class="n3dv-scene-pair">
+                <figure>
+                  <figcaption>Ours</figcaption>
+                  <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/n3dv-selected/cook_spinach/cook_spinach_cam000001.mp4" type="video/mp4"></video>
+                </figure>
+                <figure>
+                  <figcaption>Ground truth</figcaption>
+                  <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/n3dv-selected/cook_spinach/cook_spinach_cam000001_gt.mp4" type="video/mp4"></video>
+                </figure>
+              </div>
+              <div class="n3dv-scene-pair">
+                <figure>
+                  <figcaption>Ours</figcaption>
+                  <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/n3dv-selected/flame_salmon_1/flame_salmon_1_cam000001.mp4" type="video/mp4"></video>
+                </figure>
+                <figure>
+                  <figcaption>Ground truth</figcaption>
+                  <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/n3dv-selected/flame_salmon_1/flame_salmon_1_cam000001_gt.mp4" type="video/mp4"></video>
+                </figure>
+              </div>
+              <div class="n3dv-scene-pair">
+                <figure>
+                  <figcaption>Ours</figcaption>
+                  <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/n3dv-selected/flame_steak/flame_steak_cam000001.mp4" type="video/mp4"></video>
+                </figure>
+                <figure>
+                  <figcaption>Ground truth</figcaption>
+                  <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/n3dv-selected/flame_steak/flame_steak_cam000001_gt.mp4" type="video/mp4"></video>
+                </figure>
+              </div>
+            </div>
+            <div class="free-view-grid">
+              <figure>
+                <figcaption>Free-view rendering</figcaption>
+                <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/free-view/free-view-flame-salmon.mp4" type="video/mp4"></video>
+              </figure>
+              <figure>
+                <figcaption>Free-view rendering</figcaption>
+                <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/free-view/free-view-flame-steak.mp4" type="video/mp4"></video>
+              </figure>
+            </div>
+          </div>
+          <div class="comparison-group" data-comparison-group>
+            <div class="comparison-heading video-group-heading">
+              <h3>Qualitative Comparison</h3>
+              <button class="comparison-control" type="button" data-comparison-control aria-label="Play all comparison videos">Play all</button>
+            </div>
+            <p class="video-setting">Setting: 8 input views at 512 &times; 512 resolution; videos show novel-view rendering results. Hover over any row to magnify all four methods.</p>
+            <div class="comparison-grid four-column-grid">
+              <figure>
+                <figcaption>Ground truth</figcaption>
+                <div class="comparison-media" data-comparison-hover-zoom>
+                  <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/0811_06_cam000020-gt.mp4" type="video/mp4"></video>
+                  <span class="comparison-zoom-hint" aria-hidden="true">Hover to zoom</span>
+                  <div class="comparison-lens" aria-hidden="true"><canvas></canvas></div>
+                </div>
+              </figure>
+              <figure class="ours-video">
+                <figcaption>Ours</figcaption>
+                <div class="comparison-media" data-comparison-hover-zoom>
+                  <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/0811_06_cam000020-ours.mp4" type="video/mp4"></video>
+                  <span class="comparison-zoom-hint" aria-hidden="true">Hover to zoom</span>
+                  <div class="comparison-lens" aria-hidden="true"><canvas></canvas></div>
+                </div>
+              </figure>
+              <figure>
+                <figcaption>L4GM</figcaption>
+                <div class="comparison-media" data-comparison-hover-zoom>
+                  <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/0811_06_cam000020-l4gm.mp4" type="video/mp4"></video>
+                  <span class="comparison-zoom-hint" aria-hidden="true">Hover to zoom</span>
+                  <div class="comparison-lens" aria-hidden="true"><canvas></canvas></div>
+                </div>
+              </figure>
+              <figure>
+                <figcaption>PointSplat</figcaption>
+                <div class="comparison-media" data-comparison-hover-zoom>
+                  <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/0811_06_cam000020-pointsplat.mp4" type="video/mp4"></video>
+                  <span class="comparison-zoom-hint" aria-hidden="true">Hover to zoom</span>
+                  <div class="comparison-lens" aria-hidden="true"><canvas></canvas></div>
+                </div>
+              </figure>
+          </div>
+          <div class="comparison-grid comparison-grid-followup four-column-grid">
+              <figure>
+                <figcaption>Ground truth</figcaption>
+                <div class="comparison-media" data-comparison-hover-zoom>
+                  <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/0012_09_cam000000-gt.mp4" type="video/mp4"></video>
+                  <span class="comparison-zoom-hint" aria-hidden="true">Hover to zoom</span>
+                  <div class="comparison-lens" aria-hidden="true"><canvas></canvas></div>
+                </div>
+              </figure>
+              <figure class="ours-video">
+                <figcaption>Ours</figcaption>
+                <div class="comparison-media" data-comparison-hover-zoom>
+                  <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/0012_09_cam000000-ours.mp4" type="video/mp4"></video>
+                  <span class="comparison-zoom-hint" aria-hidden="true">Hover to zoom</span>
+                  <div class="comparison-lens" aria-hidden="true"><canvas></canvas></div>
+                </div>
+              </figure>
+              <figure>
+                <figcaption>L4GM</figcaption>
+                <div class="comparison-media" data-comparison-hover-zoom>
+                  <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/0012_09_cam000000-l4gm.mp4" type="video/mp4"></video>
+                  <span class="comparison-zoom-hint" aria-hidden="true">Hover to zoom</span>
+                  <div class="comparison-lens" aria-hidden="true"><canvas></canvas></div>
+                </div>
+              </figure>
+              <figure>
+                <figcaption>PointSplat</figcaption>
+                <div class="comparison-media" data-comparison-hover-zoom>
+                  <video data-comparison controls muted loop playsinline preload="metadata"><source src="https://yujie-g.github.io/project_page/assets/pointsplatv2/videos/0012_09_cam000000-pointsplat.mp4" type="video/mp4"></video>
+                  <span class="comparison-zoom-hint" aria-hidden="true">Hover to zoom</span>
+                  <div class="comparison-lens" aria-hidden="true"><canvas></canvas></div>
+                </div>
+              </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="acknowledgements" aria-labelledby="acknowledgements-title">
+        <div class="shell">
+          <h2 id="acknowledgements-title">Acknowledgements</h2>
+          <p>We thank <a href="https://pengsida.net/" target="_blank" rel="noopener">Sida Peng</a>, Yifan Wang, and Zhiyuan Yu for valuable discussions. This work was supported by Alibaba Research Intern Program.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="shell footer-content">
+        <a class="wordmark" href="#top">PointSplat<span class="name-v2">V2</span></a>
+        <p>Query-Based Feed-Forward 4D Gaussian Reconstruction</p>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

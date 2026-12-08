@@ -80,6 +80,46 @@ if (viewerFrame) {
 }
 */
 
+const comparisonObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) loadComparisonVideo(entry.target);
+  }
+}, { rootMargin: '200px' });
+
+function loadComparisonVideo(video) {
+  const source = video.querySelector('source[data-src]:not([src])');
+  if (!source) return;
+  source.src = source.dataset.src;
+  comparisonObserver.unobserve(video);
+  video.load();
+}
+
+for (const video of document.querySelectorAll('video')) {
+  const source = video.querySelector('source');
+  if (!source) continue;
+  if (source.dataset.src) comparisonObserver.observe(video);
+
+  const fallback = document.createElement('div');
+  fallback.hidden = true;
+  fallback.setAttribute('role', 'status');
+  const link = document.createElement('a');
+  link.href = source.dataset.src || source.src;
+  link.textContent = 'Open MP4';
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.textContent = 'Retry video';
+  fallback.append('Video could not load. ', link, ' ', retry);
+  video.insertAdjacentElement('afterend', fallback);
+  const showFallback = () => { fallback.hidden = false; };
+  video.addEventListener('error', showFallback);
+  source.addEventListener('error', showFallback);
+  video.addEventListener('loadedmetadata', () => { fallback.hidden = true; });
+  retry.addEventListener('click', () => {
+    video.load();
+    video.play().catch(showFallback);
+  });
+}
+
 for (const group of document.querySelectorAll('[data-comparison-group]')) {
   const videos = [...group.querySelectorAll('[data-comparison]')];
   const control = group.querySelector('[data-comparison-control]');
@@ -102,6 +142,7 @@ for (const group of document.querySelectorAll('[data-comparison-group]')) {
   function playAll(source = videos[0]) {
     if (!source) return;
     synchronizing = true;
+    for (const video of videos) loadComparisonVideo(video);
     setSharedTime(source);
     for (const video of videos) video.play().catch(() => {});
     synchronizing = false;

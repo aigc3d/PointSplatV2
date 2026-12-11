@@ -291,3 +291,12 @@ footer p { margin: 0; font-size: .82rem; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.citation { padding: 3rem 0; }
+.citation pre { overflow-x: auto; padding: 1.25rem; border: 1px solid #dddcd3; border-radius: 12px; background: #f5f4ee; font-size: 0.875rem; line-height: 1.6; }
+
+.citation-code { position: relative; }
+.citation-code pre { padding-top: 3.5rem; }
+.citation-copy { position: absolute; top: .7rem; right: .7rem; padding: .4rem .8rem; border: 1px solid #cccac0; border-radius: 6px; background: #fff; color: #333; cursor: pointer; }
+.citation-copy:hover { background: #eae9e1; }
+.citation-copy:focus-visible { outline: 2px solid #007f85; outline-offset: 2px; }

@@ -446,3 +446,16 @@ if (pipeline && pipelineStatus && pipelinePause && pipelineReplay) {
     chapters.forEach((button, i) => button.setAttribute("aria-pressed", String(i === active)));
   });
 }
+
+const citationCopy = document.querySelector('.citation-copy');
+if (citationCopy) {
+  citationCopy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(citationCopy.parentElement.querySelector('code').textContent);
+      citationCopy.textContent = 'Copied!';
+    } catch {
+      citationCopy.textContent = 'Copy failed';
+    }
+    setTimeout(() => { citationCopy.textContent = 'Copy'; }, 2000);
+  });
+}

@@ -2,7 +2,7 @@
 
 ## PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction
 
-**arXiv 2026**
+**ICLR 2027**
 
 [Yujie Guo](https://guoyujie.cn/)<sup>1,2,&#42;</sup>, [Lingteng Qiu](https://lingtengqiu.github.io/)<sup>2,&#42;,‡</sup>, [Yihui Yang](https://github.com/yangyihui0502)<sup>1</sup>, [Yudong Jin](https://github.com/krahets)<sup>1</sup>, [Rui Peng](https://prstrive.github.io/)<sup>1,2,†</sup>, [Zilong Dong](https://scholar.google.com/citations?user=GHOQKCwAAAAJ&hl=zh-CN&oi=ao)<sup>2</sup>, [Xiaowei Zhou](https://xzhou.me/)<sup>1,†</sup>
 
